@@ -279,6 +279,3 @@ db.movies.createIndex({ year: 1, "imdb.rating": -1 })
 
 L’index est composé de deux champs. Il classe d’abord les entrées par année croissante, puis par note décroissante pour une même année. Il peut servir à chercher les films d’une année et à les afficher de la meilleure note à la moins bonne.
 
-## Rendu
-
-Le sujet demande de pousser le travail dans le dépôt Git. On peut y ajouter ce fichier Markdown et laisser `sampledata.archive` dans le dossier local.
