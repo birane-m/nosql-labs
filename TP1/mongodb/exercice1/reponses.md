@@ -1,4 +1,4 @@
-# TP MongoDB : Premiers pas avec MongoDB
+# TP1, exercice 1 : Premiers pas avec MongoDB
 
 MongoDB est une base de données NoSQL orientée documents. Un document regroupe des champs et leurs valeurs. Par exemple, un film peut contenir un titre, une année, une liste de genres et un champ `imdb` qui contient la note et le nombre de votes. Les documents sont stockés au format BSON et regroupés dans des collections. Dans ce TP, on utilise la collection `movies` de la base `sample_mflix`.
 
@@ -10,16 +10,16 @@ Une fois MongoDB installé, on démarre le serveur depuis le terminal Ubuntu.
 sudo systemctl start mongod
 ```
 
-Si les données du TP sont déjà importées, on peut passer directement à `mongosh`. Sinon, on télécharge l’archive dans le dossier du TP.
+Si les données du TP sont déjà importées, on peut passer directement à `mongosh`. Sinon, on télécharge l’archive depuis la racine du dépôt, dans le dossier de l’exercice. L’archive pèse environ 400 Mo et n’est pas versionnée : le fichier `.gitignore` l’exclut du dépôt.
 
 ```bash
-curl -fL https://atlas-education.s3.amazonaws.com/sampledata.archive -o sampledata.archive
+curl -fL https://atlas-education.s3.amazonaws.com/sampledata.archive -o TP1/mongodb/exercice1/sampledata.archive
 ```
 
 Puis on importe les collections de `sample_mflix` avec `mongorestore`.
 
 ```bash
-mongorestore --port=27017 --archive=sampledata.archive --nsInclude='sample_mflix.*'
+mongorestore --port=27017 --archive=TP1/mongodb/exercice1/sampledata.archive --nsInclude='sample_mflix.*'
 ```
 
 On ouvre ensuite le client `mongosh` depuis le terminal.

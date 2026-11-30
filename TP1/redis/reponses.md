@@ -1,4 +1,4 @@
-# P1 : Premier pas avec Redis
+# TP1 : Premiers pas avec Redis
 
 Ce TP est une première prise en main de Redis, une base de données NoSQL de type clé-valeur. Une clé est un nom qui permet de retrouver une valeur. Par exemple, la clé `macle` peut contenir du texte. Une valeur peut aussi être une liste, un ensemble, un ensemble trié ou un hash. Redis garde principalement ses données en mémoire vive pour y accéder rapidement.
 
