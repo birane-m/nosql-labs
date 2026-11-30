@@ -1,1 +1,15 @@
-/mongodb/*.archive
+# Jeu de données sample_mflix (environ 400 Mo), à retélécharger (voir TP1/mongodb/exercice1)
+*.archive
+
+# Données, journaux et environnement Python créés par les TP2 et TP3
+.nosql-local/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Système et éditeurs
+.DS_Store
+.vscode/
+.idea/
