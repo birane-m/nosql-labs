@@ -1,5 +1,9 @@
 # TP2 : Réplication et tolérance aux pannes
 
+La réplication consiste à garder plusieurs copies des mêmes données sur plusieurs serveurs. Si un serveur tombe en panne, un autre possède encore les données et peut prendre le relais. Dans MongoDB, ces serveurs forment un replica set. Un seul membre, le Primary, reçoit les écritures. Les autres, les Secondaries, recopient ses opérations dans le même ordre. Par exemple, avec trois membres, si le Primary s’arrête, les deux restants votent et élisent l’un d’eux comme nouveau Primary. L’application peut alors continuer à écrire après une courte interruption.
+
+Dans ce TP, on lance trois serveurs MongoDB sur la même machine, chacun sur son port, pour simuler trois machines. On les regroupe en replica set, on vérifie qu’une écriture faite sur le Primary se retrouve sur un Secondary, puis on provoque une bascule. Les questions portent ensuite sur les élections et la majorité, les arbitres, les membres retardés ou cachés, et les options qui règlent où l’on lit (`readPreference`) et combien de membres doivent confirmer une écriture (`writeConcern`).
+
 ## Mettre en place le replica set
 
 Démarrer trois serveurs locaux depuis la racine du dépôt. Les ports 27117 à 27119 laissent disponibles les ports du MongoDB du premier TP. Chaque membre a son propre dossier de données et son propre journal.
