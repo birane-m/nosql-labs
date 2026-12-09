@@ -1,5 +1,9 @@
 # TP1, exercice 2 : Requêtes sur la collection de films
 
+Cet exercice continue la prise en main de MongoDB, cette fois avec une petite collection de films fournie dans un fichier JSON. MongoDB est une base de données orientée documents. Un document ressemble à un objet JSON : il regroupe des champs et leurs valeurs, qui peuvent être des textes, des nombres, des tableaux ou d’autres documents. Par exemple, un film de `films.json` contient un titre, une année, un genre, un réalisateur décrit par un sous-document, un tableau `actors` et un tableau `grades` qui associe des notes à des lettres. Contrairement aux lignes d’une table SQL, les documents d’une même collection n’ont pas besoin d’avoir exactement les mêmes champs.
+
+On importe d’abord le fichier avec `mongoimport`, puis on interroge la collection avec `find()`. Le premier argument de `find()` est le filtre, qui choisit les documents. Le second est la projection, qui choisit les champs à afficher. L’exercice montre aussi comment chercher à l’intérieur d’un tableau, avec la notation pointée (`grades.note`) et les opérateurs `$elemMatch`, `$in` et `$or`.
+
 Depuis la racine du dépôt, importer le tableau JSON dans la collection `lesfilms.films`. Faire l’import sur une collection vide.
 
 ```bash
