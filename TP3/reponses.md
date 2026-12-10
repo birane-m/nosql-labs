@@ -1,5 +1,9 @@
 # TP3 : Partitionnement avec MongoDB
 
+Le partitionnement, appelé sharding, consiste à répartir les documents d’une même collection entre plusieurs serveurs, les shards. Chaque shard ne stocke qu’une partie des données. On dépasse ainsi la capacité d’une seule machine et on répartit la charge. Par exemple, avec une clé de partitionnement sur `titre`, les films dont le titre commence par A à L peuvent se trouver sur un premier shard, et ceux de M à Z sur un second. La réplication du TP2 copie toutes les données sur chaque serveur. Le sharding, lui, les découpe.
+
+Un cluster shardé a trois composants. Les shards stockent les documents. Le config server retient quelle plage de valeurs de la clé, appelée chunk, se trouve sur quel shard. Le routeur `mongos` reçoit les requêtes de l’application et les envoie au bon shard grâce à ces informations. Dans ce TP, on monte ce cluster sur une seule machine, on insère des films avec un script Python et on observe comment MongoDB répartit et déplace les chunks entre les deux shards. Les questions portent ensuite sur le choix de la clé, le rôle du balancer et le diagnostic d’un cluster.
+
 ## Démarrer le cluster
 
 On utilise un replica set de configuration, deux replica sets qui servent de shards et un routeur `mongos`. Pour le TP, chaque replica set n’a qu’un membre. Cette configuration sert à observer le partitionnement sur une machine. Un cluster qui doit résister aux pannes utilise plusieurs membres répartis sur des machines distinctes.
