@@ -1,5 +1,9 @@
 # TP4 : MapReduce avec MongoDB
 
+MapReduce est une manière de calculer des résultats sur un grand ensemble de documents en deux étapes. La fonction map lit chaque document et émet des paires clé-valeur avec `emit(clé, valeur)`. MongoDB regroupe ensuite les valeurs qui ont la même clé, et la fonction reduce les combine en un seul résultat. Par exemple, pour compter les films par genre, map émet `("Action", 1)` pour chaque film d’action, puis reduce additionne tous les 1 reçus pour la clé `Action`. Chaque document est traité indépendamment des autres, si bien que le calcul peut être réparti entre plusieurs machines. C’est ce qui a fait le succès du modèle, notamment avec Hadoop.
+
+MongoDB peut appeler reduce plusieurs fois, sur des résultats partiels. La fonction doit donc renvoyer une valeur de la même forme que celles qu’elle reçoit. C’est pourquoi, pour une moyenne, reduce cumule une somme et un nombre de notes, et c’est la fonction finalize, appliquée une fois à la fin pour chaque clé, qui fait la division. Dans ce TP, on écrit des fonctions map et reduce pour compter, calculer des moyennes et chercher des maxima dans la collection de films.
+
 On reprend `lesfilms.films` de l’exercice 2 du TP1. Le fichier `TP1/mongodb/exercice2/films.json` contient les notes. Le fichier `TP4/films_couchdb.json` fourni avec ce TP contient les mêmes identifiants de films, mais aucun tableau `grades`. Si la collection n’existe pas encore, la créer avec l’import décrit dans `TP1/mongodb/exercice2/reponses.md`.
 
 ```bash
